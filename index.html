@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#082052" />
+    <meta name="description" content="Temukan acara, beli tiket, dan terhubung lewat pengalaman baru bersama GITO — Get In Touch." />
+    <title>GITO — Get In Touch</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten</a>
+    <div class="demo-note"><span class="demo-dot"></span> Pratinjau GITO · Event dan transaksi di halaman ini adalah contoh</div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="GITO, beranda">
+        <img src="logo.jpeg" alt="GITO — Get In Touch" />
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
+        <a href="#events">Jelajahi acara</a>
+        <a href="#organizer">Untuk penyelenggara</a>
+        <a href="#about">Tentang GITO</a>
+      </nav>
+      <div class="header-actions">
+        <button class="text-button" type="button" data-open="ticketsDialog">Tiket saya</button>
+        <button class="button button--navy button--small" type="button" data-open="accountDialog">Masuk</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow--light"><span class="sparkle" aria-hidden="true">✳</span> Ruang untuk bertemu</p>
+          <h1>Hal terbaik sering dimulai dari <em>bertemu.</em></h1>
+          <p class="hero-intro">Musik yang menyatukan. Ide yang membuka jalan. Momen yang ingin diulang. Temukan pengalaman berikutnya, lalu <strong>get in touch.</strong></p>
+          <a class="button button--cream" href="#events">Temukan acara <span aria-hidden="true">↗</span></a>
+          <div class="hero-proof"><div class="avatar-stack" aria-hidden="true"><i>G</i><i>I</i><i>T</i></div><span>Temukan ruang, ide, dan orang baru di sekitarmu.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi suasana acara musik">
+          <div class="hero-ticket"><span class="ticket-tag">GITO PRESENTS</span><div class="poster-star" aria-hidden="true">✳</div><span class="hero-ticket-title">Malam<br /><em>bertemu.</em></span><div class="hero-ticket-foot"><span>JAKARTA · MUSIK</span><span>01 / 04</span></div></div>
+          <span class="orbit orbit--one" aria-hidden="true"></span><span class="orbit orbit--two" aria-hidden="true"></span>
+          <span class="hero-stamp">GO<br />OUT<br />TOGETHER</span>
+          <span class="hero-caption">Tempat cerita baru dimulai <span>↗</span></span>
+        </div>
+        <div class="hero-index" aria-hidden="true">G / 01</div>
+      </section>
+
+      <section class="search-section" aria-label="Cari acara">
+        <div class="search-heading"><span class="eyebrow">MOMEN BERIKUTNYA MENUNGGU</span><span class="search-count" id="eventCount">—</span></div>
+        <form class="search-bar" id="searchForm">
+          <label class="search-input"><span class="control-icon" aria-hidden="true">⌕</span><span class="sr-only">Cari acara</span><input id="searchInput" type="search" placeholder="Cari acara, artis, atau tempat..." /></label>
+          <label class="filter-field"><span class="field-label">KOTA</span><select id="cityFilter" aria-label="Pilih kota"><option value="all">Semua kota</option></select></label>
+          <label class="filter-field"><span class="field-label">WAKTU</span><select id="dateFilter" aria-label="Pilih waktu"><option value="all">Semua tanggal</option><option value="upcoming">Akan datang</option><option value="this-month">Bulan ini</option></select></label>
+          <button class="button button--navy search-submit" type="submit">Cari acara <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <section class="events-section section-wrap" id="events">
+        <div class="section-heading">
+          <div><p class="eyebrow">PILIH CARA KAMU BERTEMU</p><h2>Ada sesuatu<br /><em>buat semua orang.</em></h2></div>
+          <p class="section-aside">Dari panggung yang ramai sampai obrolan yang intim. Cari tempat untuk menemukan sesuatu yang baru.</p>
+        </div>
+        <div class="toolbar">
+          <div class="category-list" id="categoryList" role="group" aria-label="Filter kategori"></div>
+          <div class="toolbar-end">
+            <button class="saved-filter" id="savedFilter" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Disimpan <b id="savedCount">0</b></button>
+            <label class="sort-field"><span class="sr-only">Urutkan acara</span><select id="sortFilter"><option value="recommended">Pilihan GITO</option><option value="date">Tanggal terdekat</option><option value="price-low">Harga terendah</option><option value="price-high">Harga tertinggi</option></select></label>
+          </div>
+        </div>
+        <div class="event-grid" id="eventGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><span class="empty-icon" aria-hidden="true">✳</span><h3>Belum ketemu acaranya.</h3><p>Coba kata pencarian atau filter lain, ya.</p><button class="button button--outline" id="clearFilters" type="button">Hapus semua filter</button></div>
+        <div class="browse-bottom"><span>MENEMUKAN HAL BARU, SATU ACARA SEKALIGUS.</span><button class="button button--outline" id="showMore" type="button">Lihat semua acara <span aria-hidden="true">↓</span></button></div>
+      </section>
+
+      <section class="manifesto" id="about">
+        <div class="manifesto-symbol" aria-hidden="true">✳</div>
+        <div class="manifesto-content"><p class="eyebrow eyebrow--light">GET IN TOUCH</p><h2>Kita lebih dekat<br />saat <em>bersama.</em></h2><p>GITO membantu acara menemukan penontonnya, dan membantu kamu menemukan alasan untuk keluar, hadir, dan terhubung.</p><a class="manifesto-link" href="#organizer">Kenali cara kerja GITO <span aria-hidden="true">↗</span></a></div>
+        <div class="manifesto-number">02<br /><small>— 04</small></div>
+      </section>
+
+      <section class="organizer-section section-wrap" id="organizer">
+        <div class="organizer-art"><div class="organizer-card"><span class="ticket-tag">YOUR EVENT, YOUR PEOPLE</span><span class="organizer-big">Make<br /><em>it a moment.</em></span><div class="organizer-card-bottom"><span>GITO FOR ORGANIZERS</span><span>✳</span></div></div><span class="organizer-star" aria-hidden="true">✳</span></div>
+        <div class="organizer-copy"><p class="eyebrow">PUNYA RENCANA BESAR?</p><h2>Acara kamu layak<br />ditemukan <em>lebih banyak.</em></h2><p>Dari rencana pertama sampai pintu dibuka, GITO bantu kamu membagikan acara dan bertemu audiens yang tepat.</p>
+          <div class="organizer-points"><div><span>01</span><p><strong>Mulai dengan mudah</strong><br />Susun detail acara dan pilihan tiketmu.</p></div><div><span>02</span><p><strong>Jangkau orang baru</strong><br />Tampilkan acara di ruang penemuan GITO.</p></div><div><span>03</span><p><strong>Sambut semua tamu</strong><br />Kelola daftar hadir dan pengalaman acara.</p></div></div>
+          <button class="button button--navy" type="button" data-open="organizerDialog">Mulai jadi penyelenggara <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="how-section">
+        <div class="section-wrap how-inner"><div><p class="eyebrow">SIMPLE, DARI AWAL</p><h2>Dari penasaran<br />jadi <em>kenangan.</em></h2></div><div class="how-steps"><article><span>01</span><div><h3>Temukan</h3><p>Jelajahi acara yang cocok dengan minat dan kotamu.</p></div><span class="step-arrow" aria-hidden="true">↗</span></article><article><span>02</span><div><h3>Pilih tiket</h3><p>Lihat detail acara dan pilih kategori tiket yang tersedia.</p></div><span class="step-arrow" aria-hidden="true">↗</span></article><article><span>03</span><div><h3>Hadir & terhubung</h3><p>Simpan tiketmu dan nikmati momen saat hari acara tiba.</p></div><span class="step-arrow" aria-hidden="true">✳</span></article></div></div>
+      </section>
+
+      <section class="faq-section section-wrap" id="faq"><div class="faq-heading"><p class="eyebrow">ADA YANG INGIN DITANYAKAN?</p><h2>Hal kecil yang<br /><em>perlu kamu tahu.</em></h2></div><div class="faq-list"><details><summary>Bagaimana cara membeli tiket di GITO?<span aria-hidden="true">+</span></summary><p>Pilih acara, tentukan tiket dan jumlahnya, lalu isi detail pemesan. Demo ini menampilkan alur checkout contoh; pembelian sungguhan belum diaktifkan.</p></details><details><summary>Di mana saya melihat tiket yang sudah dipesan?<span aria-hidden="true">+</span></summary><p>Gunakan tombol “Tiket saya” di bagian atas. Tiket demo disimpan di browser yang sedang kamu gunakan.</p></details><details><summary>Bagaimana cara mendaftarkan acara saya?<span aria-hidden="true">+</span></summary><p>Tekan “Mulai jadi penyelenggara” dan isi formulir minat. Formulir pada pratinjau ini belum mengirim data ke server.</p></details><details><summary>Apakah acara dan harga di halaman ini nyata?<span aria-hidden="true">+</span></summary><p>Tidak. Acara dan harga adalah contoh untuk pratinjau desain. Hubungkan sistem data sebelum menayangkan kepada pengunjung.</p></details></div></section>
+    </main>
+
+    <footer class="site-footer"><a class="footer-brand" href="#top"><img src="logo.jpeg" alt="GITO — Get In Touch" /><span>Ruang untuk bertemu.<br /><em>Get in touch.</em></span></a><div class="footer-links"><a href="#events">Jelajahi acara</a><a href="#organizer">Untuk penyelenggara</a><a href="#faq">Bantuan</a></div><div class="footer-bottom"><span>© <span id="year"></span> GITO · Get In Touch</span><span>Temukan momenmu. Hadir sepenuhnya.</span><a href="#top">Kembali ke atas ↑</a></div></footer>
+
+    <dialog class="app-dialog" id="eventDialog" aria-labelledby="eventDialogTitle"><div class="dialog-shell"><button class="dialog-close" type="button" data-close aria-label="Tutup">×</button><div id="eventDialogContent"></div></div></dialog>
+    <dialog class="app-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle"><div class="dialog-shell dialog-shell--narrow"><button class="dialog-close" type="button" data-close aria-label="Tutup">×</button><div id="checkoutContent"></div></div></dialog>
+    <dialog class="app-dialog" id="ticketsDialog" aria-labelledby="ticketsTitle"><div class="dialog-shell dialog-shell--narrow"><button class="dialog-close" type="button" data-close aria-label="Tutup">×</button><div id="ticketsContent"></div></div></dialog>
+    <dialog class="app-dialog" id="accountDialog" aria-labelledby="accountTitle"><div class="dialog-shell dialog-shell--narrow"><button class="dialog-close" type="button" data-close aria-label="Tutup">×</button><div id="accountContent"></div></div></dialog>
+    <dialog class="app-dialog" id="organizerDialog" aria-labelledby="organizerTitle"><div class="dialog-shell dialog-shell--narrow"><button class="dialog-close" type="button" data-close aria-label="Tutup">×</button><div id="organizerContent"></div></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
