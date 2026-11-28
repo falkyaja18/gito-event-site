@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#082052" />
     <meta name="description" content="Temukan acara, beli tiket, dan terhubung lewat pengalaman baru bersama GITO — Get In Touch." />
     <title>GITO — Get In Touch</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="app.js"></script>
+    <link rel="stylesheet" href="src/client/styles.css" />
+    <script type="module" src="src/client/app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Lewati ke konten</a>
@@ -38,12 +38,12 @@
           <div class="hero-proof"><div class="avatar-stack" aria-hidden="true"><i>G</i><i>I</i><i>T</i></div><span>Temukan ruang, ide, dan orang baru di sekitarmu.</span></div>
         </div>
         <div class="hero-art" aria-label="Ilustrasi suasana acara musik">
-          <div class="hero-ticket"><span class="ticket-tag">GITO PRESENTS</span><div class="poster-star" aria-hidden="true">✳</div><span class="hero-ticket-title">Malam<br /><em>bertemu.</em></span><div class="hero-ticket-foot"><span>JAKARTA · MUSIK</span><span>01 / 04</span></div></div>
+          <div class="hero-ticket" id="heroTicket" data-theme="night"><span class="ticket-tag" id="heroLabel">GITO PICKS</span><div class="poster-star" aria-hidden="true">✳</div><span class="hero-ticket-title" id="heroTitle">Malam<br /><em>bertemu.</em></span><div class="hero-ticket-foot"><span id="heroCity">JAKARTA · MUSIK</span><span id="heroDate">12 DES 2026</span></div></div>
           <span class="orbit orbit--one" aria-hidden="true"></span><span class="orbit orbit--two" aria-hidden="true"></span>
           <span class="hero-stamp">GO<br />OUT<br />TOGETHER</span>
-          <span class="hero-caption">Tempat cerita baru dimulai <span>↗</span></span>
+          <div class="hero-caption"><span>Acara pilihan GITO</span><div class="hero-controls"><button id="heroPrev" type="button" aria-label="Acara sebelumnya">←</button><button id="heroNext" type="button" aria-label="Acara berikutnya">→</button></div><button id="heroEventButton" class="hero-event-button" type="button">Lihat acara <span aria-hidden="true">↗</span></button></div>
         </div>
-        <div class="hero-index" aria-hidden="true">G / 01</div>
+        <div class="hero-index" id="heroIndex" aria-hidden="true">01 / 04</div>
       </section>
 
       <section class="search-section" aria-label="Cari acara">

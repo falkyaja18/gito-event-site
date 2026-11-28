@@ -1,4 +1,4 @@
-export const events = [
+const sampleEvents = [
   {id:'gito-night',title:'Malam Bertemu',category:'Musik',city:'Jakarta',venue:'Taman Ismail Marzuki',date:'2026-12-12',time:'19.00 WIB',price:125000,theme:'night',label:'SOUND & SOUL',format:'Panggung & live music',description:'Satu malam untuk musik baru, suara yang akrab, dan pertemuan yang tidak direncanakan. Datang bersama teman atau pulang membawa cerita baru.',tickets:[{name:'Early Bird',price:125000,note:'Akses festival · jumlah terbatas'},{name:'Regular',price:175000,note:'Akses festival'}]},
   {id:'kota-bicara',title:'Kota Bercerita',category:'Diskusi',city:'Yogyakarta',venue:'Taman Budaya Yogyakarta',date:'2026-12-18',time:'15.30 WIB',price:75000,theme:'talk',label:'CREATIVE FORUM',format:'Diskusi & lokakarya',description:'Ruang ngobrol lintas ide tentang kota, desain, dan bagaimana kita ingin hidup bersama. Sesi kecil, pikiran terbuka, kopi tersedia.',tickets:[{name:'Reguler',price:75000,note:'Akses sesi & materi'},{name:'Supporter',price:125000,note:'Akses sesi & merchandise'}]},
   {id:'ruang-rupa',title:'Ruang Rupa',category:'Seni',city:'Bandung',venue:'Gedung YPK',date:'2026-12-20',time:'10.00 WIB',price:50000,theme:'art',label:'ARTS & CULTURE',format:'Pameran seni',description:'Pameran karya seniman muda tentang rumah, perjalanan, dan ruang yang kita bagi. Satu tiket berlaku sepanjang hari.',tickets:[{name:'Day Pass',price:50000,note:'Akses pameran satu hari'},{name:'Art Lover',price:90000,note:'Akses pameran & tur kurator'}]},
@@ -9,3 +9,10 @@ export const events = [
   {id:'pagi-bergerak',title:'Pagi Bergerak',category:'Komunitas',city:'Jakarta',venue:'Taman Suropati',date:'2027-01-24',time:'07.00 WIB',price:40000,theme:'community',label:'MOVE & MEET',format:'Jalan santai & temu',description:'Mulai pagi dengan jalan santai, sarapan bersama, dan kenalan dengan tetangga baru di lingkunganmu.',tickets:[{name:'Morning Pass',price:40000,note:'Jalan santai & sarapan'},{name:'Dukung Komunitas',price:70000,note:'Tiket & donasi untuk komunitas'}]},
   {id:'warna-rasa',title:'Warna & Rasa',category:'Kuliner',city:'Surabaya',venue:'Kampung Lawas Maspati',date:'2027-02-06',time:'12.00 WIB',price:65000,theme:'food',label:'LOCAL TABLE',format:'Tur kuliner lokal',description:'Jelajah rasa dan cerita di balik dapur lokal. Tur jalan kaki dengan pemandu komunitas setempat.',tickets:[{name:'Tur Satu Orang',price:65000,note:'Termasuk tiga sesi cicip'},{name:'Tur Berdua',price:120000,note:'Dua peserta · tiga sesi cicip'}]}
 ];
+
+export const categories = ['Musik', 'Seni', 'Diskusi', 'Komunitas', 'Kuliner'];
+
+export const events = sampleEvents.map(event => ({
+  ...event,
+  tickets: event.tickets.map(ticket => ({ ...ticket, capacity: 60, remaining: 60 })),
+}));

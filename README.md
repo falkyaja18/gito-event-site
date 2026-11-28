@@ -1,6 +1,6 @@
 # GITO · Get In Touch
 
-GITO event discovery storefront prototype, styled with the supplied navy and ivory theme.
+GITO (Get In Touch) event discovery and e-ticket prototype, styled with the supplied navy and ivory theme.
 
 ## Run locally
 
@@ -14,10 +14,11 @@ Open the local URL printed in the terminal (normally `http://127.0.0.1:4173`). T
 
 ## Current scope
 
-- Event listings and browser filters use the shared data in `events.mjs`.
-- The demo checkout sends ticket selections to the local server. The server validates quantities and prices, then records a `demo_pending` order in `data/orders.json` without storing attendee name, email, or phone.
-- Browser ticket receipts and saved events stay in that browser's local storage.
-- Sign-in and organizer inquiries are preview forms; neither sends or stores submitted personal information.
-- The event data is sample content. Demo order IDs are not valid tickets and no payment is charged.
+- `src/client/` contains the browser entry point, catalog, checkout, organizer form, featured-event carousel, and shared UI helpers.
+- `src/data/events.js` holds the sample events used when the local API is unavailable.
+- The local API in `src/server/` lets an organizer add a demo event and lets a buyer place a demo order. It validates prices and stock, then persists events and orders in the ignored `data/store.json` file.
+- Buyer contact fields and saved demo receipts stay in that browser's local storage; they are not sent to the server.
+- Demo orders reduce local sample stock, but do not charge money. Demo IDs are not valid tickets.
+- Sign-in remains a preview form; real accounts, email delivery, QR validation, online payment, and production security still need services and configuration.
 
-This is a local prototype, not a production ticketing service. Real accounts, event publishing, QR validation, email delivery, payment processing, and privacy controls need production services and configuration.
+This local prototype binds only to `127.0.0.1`; do not expose the demo server to the public internet.
