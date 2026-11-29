@@ -2,7 +2,7 @@ import { events as sampleEvents } from '../data/events.js';
 import { state, favorites, saveFavorites } from './state.js';
 import { $, $$, closeDialog, openDialog, renderAccountDialog, showToast } from './ui.js';
 import { renderCategories, renderEvents } from './catalog.js';
-import { beginCheckout, completeDemoOrder, openEvent, renderTickets, updateQuantity } from './checkout.js';
+import { beginCheckout, completeDemoOrder, openEvent, renderTickets, returnToEventSelection, updateQuantity } from './checkout.js';
 import { createOrganizerEvent, openOrganizerDialog } from './organizer.js';
 import { initFeaturedCarousel } from './featured.js';
 
@@ -86,6 +86,8 @@ function bindInteractions() {
       openDialog('organizerDialog');
     } else if (target.closest('#checkoutStart')) {
       beginCheckout();
+    } else if (target.closest('#checkoutBack')) {
+      returnToEventSelection();
     } else if (target.closest('#savedFilter')) {
       state.savedOnly = !state.savedOnly;
       $('#savedFilter').setAttribute('aria-pressed', String(state.savedOnly));
@@ -114,7 +116,7 @@ function bindInteractions() {
       $('#events').scrollIntoView({ behavior: 'smooth' });
     } else if (form.id === 'checkoutForm') {
       event.preventDefault();
-      await completeDemoOrder(new FormData(form));
+      await completeDemoOrder(form);
       featuredCarousel.setEvents(state.events);
     } else if (form.id === 'accountForm') {
       event.preventDefault();
