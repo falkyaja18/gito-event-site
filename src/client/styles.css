@@ -1952,3 +1952,225 @@ img {
  }
 
 }
+
+/* Glassmorphism Theme */
+:root {
+ --glass-bg:rgba(255,255,255,0.58);
+ --glass-bg-strong:rgba(255,255,255,0.74);
+ --glass-bg-soft:rgba(255,255,255,0.42);
+ --glass-border:rgba(255,255,255,0.72);
+ --glass-border-dark:rgba(8,32,82,0.12);
+ --glass-shadow:0 18px 46px rgba(8,32,82,0.10),inset 0 1px 0 rgba(255,255,255,0.78);
+ --glass-blur:blur(18px) saturate(145%);
+}
+body {
+ background-color:#edf2fa;
+ background-image:
+  radial-gradient(at 12% 14%, rgba(213,106,82,0.16) 0px, transparent 42%),
+  radial-gradient(at 86% 18%, rgba(39,135,238,0.18) 0px, transparent 45%),
+  radial-gradient(at 72% 56%, rgba(233,189,103,0.16) 0px, transparent 46%),
+  radial-gradient(at 20% 82%, rgba(196,211,188,0.28) 0px, transparent 48%),
+  linear-gradient(180deg, #f5f7fc 0%, #eef2f9 55%, #f7f3ec 100%);
+ background-attachment:fixed;
+}
+.demo-note {
+ background:rgba(248,240,229,0.68);
+ backdrop-filter:blur(12px) saturate(130%);
+ -webkit-backdrop-filter:blur(12px) saturate(130%);
+ border-bottom:1px solid var(--glass-border);
+}
+.site-header {
+ background:rgba(255,253,249,0.66);
+ backdrop-filter:var(--glass-blur);
+ -webkit-backdrop-filter:var(--glass-blur);
+ border-bottom:1px solid var(--glass-border);
+ box-shadow:0 8px 30px rgba(8,32,82,0.06);
+}
+.button {
+ border-radius:12px;
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+}
+.button--navy {
+ background:rgba(8,32,82,0.88);
+ border-color:rgba(255,255,255,0.18);
+ box-shadow:0 10px 24px rgba(8,32,82,0.22);
+}
+.button--navy:hover {
+ background:rgba(16,46,102,0.94);
+}
+.button--cream {
+ background:rgba(255,253,249,0.82);
+ border-color:rgba(255,255,255,0.88);
+ box-shadow:0 10px 26px rgba(6,26,67,0.18);
+}
+.button--cream:hover {
+ background:rgba(255,255,255,0.95);
+}
+.button--outline {
+ background:var(--glass-bg-soft);
+ border-color:var(--glass-border);
+ box-shadow:0 6px 18px rgba(8,32,82,0.06),inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.button--outline:hover {
+ background:var(--glass-bg-strong);
+ border-color:rgba(8,32,82,0.28);
+}
+.hero-ticket {
+ border-radius:20px;
+ border:1px solid rgba(255,255,255,0.28);
+ box-shadow:0 28px 64px rgba(4,16,44,0.38),inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.search-bar {
+ border-radius:18px;
+ background:var(--glass-bg-strong);
+ backdrop-filter:var(--glass-blur);
+ -webkit-backdrop-filter:var(--glass-blur);
+ border:1px solid var(--glass-border);
+ box-shadow:var(--glass-shadow);
+}
+.filter-field {
+ border-left-color:var(--glass-border-dark);
+}
+.toolbar {
+ border-bottom-color:var(--glass-border-dark);
+}
+.chip {
+ background:var(--glass-bg-soft);
+ backdrop-filter:blur(10px);
+ -webkit-backdrop-filter:blur(10px);
+ border-color:var(--glass-border);
+ box-shadow:0 4px 12px rgba(8,32,82,0.05),inset 0 1px 0 rgba(255,255,255,0.7);
+}
+.chip:hover,.chip[aria-pressed="true"] {
+ background:rgba(8,32,82,0.88);
+ border-color:rgba(255,255,255,0.24);
+ box-shadow:0 8px 20px rgba(8,32,82,0.22);
+}
+.event-card {
+ padding:14px;
+ border-radius:20px;
+ background:var(--glass-bg);
+ backdrop-filter:var(--glass-blur);
+ -webkit-backdrop-filter:var(--glass-blur);
+ border:1px solid var(--glass-border);
+ box-shadow:var(--glass-shadow);
+ transition:transform .24s ease,box-shadow .24s ease,background .24s ease;
+}
+.event-card:hover {
+ transform:translateY(-4px);
+ background:var(--glass-bg-strong);
+ box-shadow:0 24px 54px rgba(8,32,82,0.14),inset 0 1px 0 rgba(255,255,255,0.88);
+}
+.event-poster {
+ border-radius:14px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.save-button {
+ right:24px;
+ bottom:62px;
+ background:rgba(255,255,255,0.72);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,0.85);
+ box-shadow:0 6px 16px rgba(8,32,82,0.14);
+}
+.event-info {
+ padding:14px 4px 4px;
+}
+.organizer-card {
+ border-radius:22px;
+ border:1px solid rgba(255,255,255,0.22);
+ box-shadow:0 26px 60px rgba(8,32,82,0.24),inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.how-section {
+ background:rgba(248,240,229,0.52);
+ backdrop-filter:blur(16px) saturate(135%);
+ -webkit-backdrop-filter:blur(16px) saturate(135%);
+ border-top:1px solid var(--glass-border);
+ border-bottom:1px solid var(--glass-border);
+}
+.faq-list details {
+ margin-bottom:12px;
+ padding:0 18px;
+ border-radius:16px;
+ background:var(--glass-bg);
+ backdrop-filter:blur(14px) saturate(140%);
+ -webkit-backdrop-filter:blur(14px) saturate(140%);
+ border:1px solid var(--glass-border);
+ box-shadow:0 10px 28px rgba(8,32,82,0.06),inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.app-dialog {
+ border-radius:24px;
+ background:rgba(255,253,249,0.78);
+ backdrop-filter:blur(26px) saturate(160%);
+ -webkit-backdrop-filter:blur(26px) saturate(160%);
+ border:1px solid rgba(255,255,255,0.82);
+ box-shadow:0 32px 96px rgba(6,26,67,0.36),inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.app-dialog::backdrop {
+ background:rgba(6,26,67,0.52);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+}
+.dialog-close {
+ background:rgba(255,255,255,0.72);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,0.85);
+ box-shadow:0 4px 12px rgba(8,32,82,0.10);
+}
+.dialog-close:hover {
+ background:rgba(255,255,255,0.95);
+}
+.ticket-option,.ticket-item,.receipt,.dialog-empty {
+ border-radius:14px;
+ background:rgba(255,255,255,0.56);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ border:1px solid rgba(255,255,255,0.8);
+ box-shadow:0 8px 24px rgba(8,32,82,0.06),inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.receipt {
+ border-style:dashed;
+ border-color:rgba(8,32,82,0.24);
+}
+.receipt-note {
+ border-radius:10px;
+ background:rgba(255,255,255,0.62);
+}
+.dialog-form input,.dialog-form select,.dialog-form textarea {
+ border-radius:10px;
+ background:rgba(255,255,255,0.66);
+ border:1px solid rgba(8,32,82,0.14);
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+}
+.dialog-form input:focus,.dialog-form select:focus,.dialog-form textarea:focus {
+ background:rgba(255,255,255,0.9);
+}
+.quantity-control button {
+ background:rgba(255,255,255,0.76);
+ border-color:rgba(8,32,82,0.14);
+}
+.toast {
+ border-radius:999px;
+ background:rgba(8,32,82,0.84);
+ backdrop-filter:blur(16px) saturate(140%);
+ -webkit-backdrop-filter:blur(16px) saturate(140%);
+ border:1px solid rgba(255,255,255,0.18);
+ box-shadow:0 16px 40px rgba(6,26,67,0.32);
+}
+@media(max-width:760px) {
+ .search-bar {
+  border-radius:16px;
+ }
+ .filter-field {
+  border-left:0;
+  border-top:1px solid var(--glass-border-dark);
+ }
+ .save-button {
+  right:20px;
+  bottom:52px;
+ }
+}
