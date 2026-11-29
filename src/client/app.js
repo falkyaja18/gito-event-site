@@ -3,6 +3,7 @@ import { state, favorites, saveFavorites } from './state.js';
 import { $, $$, closeDialog, openDialog, renderAccountDialog, showToast } from './ui.js';
 import { renderCategories, renderEvents } from './catalog.js';
 import { renderAccountsDialog } from './accounts.js';
+import { openEvent } from './checkout.js';
 import { createOrganizerEvent, openOrganizerDialog } from './organizer.js';
 import { initFeaturedCarousel } from './featured.js';
 import { initWebglBackground } from './webgl-bg.js';
@@ -78,6 +79,8 @@ function bindInteractions() {
       openEvent(eventLink.dataset.event);
     } else if (quantity) {
       updateQuantity(Number(quantity.dataset.qty), Number(quantity.dataset.delta));
+    } else if (opener?.dataset.open === 'accountDialog') {
+      renderAccountDialog();
     } else if (opener?.dataset.open === 'ticketsDialog') {
       renderTickets();
     } else if (opener?.dataset.open === 'accountsDialog') {

@@ -1,5 +1,6 @@
 export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+import { renderAccountsDialog } from './accounts.js';
 
 export function formatCurrency(amount) {
   return new Intl.NumberFormat('id-ID', {
@@ -54,7 +55,8 @@ export function renderAccountDialog() {
     <form class="dialog-form" id="accountForm">
       <label>Email<input name="email" type="email" autocomplete="email" required placeholder="nama@email.com" /></label>
       <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter" /></label>
-      <button class="button button--navy" type="submit">Lanjutkan <span aria-hidden="true">↗</span></button>
+      <button class="button button--navy" type="submit">Lanjutkan <span aria-hidden=\"true\">↗</span></button>
+      <button class="button button--navy" type="button" onclick="renderAccountsDialog()">Daftar Akun</button>
       <p class="form-note">Formulir demo ini tidak membuat akun dan tidak menyimpan kata sandi.</p>
     </form>`;
   openDialog('accountDialog');
