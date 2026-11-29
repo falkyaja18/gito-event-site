@@ -51,7 +51,7 @@ export function renderAccountDialog() {
   $('#accountContent').innerHTML = `
     <p class="eyebrow">SELAMAT DATANG DI GITO</p>
     <h2 class="dialog-title" id="accountTitle">Bertemu lagi.</h2>
-    <p class="dialog-lede">Masuk untuk menyimpan acara dan mengelola tiket. Akun sungguhan belum tersedia di pratinjau ini.</p>
+    <p class="dialog-lede">Masuk untuk menyimpan acara dan kelola tiket. Akun sungguhan belum tersedia di pratinjau ini.</p>
     <form class="dialog-form" id="accountForm">
       <label>Email<input name="email" type="email" autocomplete="email" required placeholder="nama@email.com" /></label>
       <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Minimal 6 karakter" /></label>
