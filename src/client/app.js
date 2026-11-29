@@ -2,7 +2,7 @@ import { events as sampleEvents } from '../data/events.js';
 import { state, favorites, saveFavorites } from './state.js';
 import { $, $$, closeDialog, openDialog, renderAccountDialog, showToast } from './ui.js';
 import { renderCategories, renderEvents } from './catalog.js';
-import { beginCheckout, completeDemoOrder, openEvent, renderTickets, returnToEventSelection, updateQuantity } from './checkout.js';
+import { renderAccountsDialog } from './accounts.js';
 import { createOrganizerEvent, openOrganizerDialog } from './organizer.js';
 import { initFeaturedCarousel } from './featured.js';
 import { initWebglBackground } from './webgl-bg.js';
@@ -80,8 +80,8 @@ function bindInteractions() {
       updateQuantity(Number(quantity.dataset.qty), Number(quantity.dataset.delta));
     } else if (opener?.dataset.open === 'ticketsDialog') {
       renderTickets();
-    } else if (opener?.dataset.open === 'accountDialog') {
-      renderAccountDialog();
+    } else if (opener?.dataset.open === 'accountsDialog') {
+      renderAccountsDialog();
     } else if (opener?.dataset.open === 'organizerDialog') {
       openOrganizerDialog();
       openDialog('organizerDialog');
