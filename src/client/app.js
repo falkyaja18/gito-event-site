@@ -5,6 +5,7 @@ import { renderCategories, renderEvents } from './catalog.js';
 import { beginCheckout, completeDemoOrder, openEvent, renderTickets, returnToEventSelection, updateQuantity } from './checkout.js';
 import { createOrganizerEvent, openOrganizerDialog } from './organizer.js';
 import { initFeaturedCarousel } from './featured.js';
+import { initWebglBackground } from './webgl-bg.js';
 
 let featuredCarousel;
 
@@ -179,6 +180,7 @@ async function handleOrganizerSubmit(form) {
 }
 
 async function init() {
+  initWebglBackground();
   await loadEvents();
   $('#year').textContent = new Date().getFullYear();
   renderCityOptions();
