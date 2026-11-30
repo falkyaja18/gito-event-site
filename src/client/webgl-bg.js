@@ -41,34 +41,34 @@ const FRAGMENT_SHADER = `
     float dPulse = length(p - mp);
     float rippleRing = exp(-pow((dPulse - u_pulse * 0.85) * 10.0, 2.0)) * (1.0 - u_pulse) * 0.28;
 
-    // Drifting aurora centers in GITO palette
-    vec2 cBlue  = vec2(0.42 * aspect * sin(t * 0.9 + 0.5), 0.26 * cos(t * 0.7) - scrollShift * 0.4);
-    vec2 cCoral = vec2(-0.38 * aspect * cos(t * 0.8), 0.22 * sin(t * 1.1 + 1.2) + scrollShift * 0.3);
-    vec2 cGold  = vec2(0.24 * aspect * cos(t * 0.6 + 2.1), -0.28 * sin(t * 0.85) - scrollShift * 0.2);
-    vec2 cSage  = vec2(-0.30 * aspect * sin(t * 0.75 + 2.7), -0.24 * cos(t * 0.65) + scrollShift * 0.35);
+    // Drifting aurora centers — Bloody Mary palette
+    vec2 cCrimson = vec2(0.42 * aspect * sin(t * 0.9 + 0.5), 0.26 * cos(t * 0.7) - scrollShift * 0.4);
+    vec2 cRed     = vec2(-0.38 * aspect * cos(t * 0.8), 0.22 * sin(t * 1.1 + 1.2) + scrollShift * 0.3);
+    vec2 cCoral   = vec2(0.24 * aspect * cos(t * 0.6 + 2.1), -0.28 * sin(t * 0.85) - scrollShift * 0.2);
+    vec2 cPink    = vec2(-0.30 * aspect * sin(t * 0.75 + 2.7), -0.24 * cos(t * 0.65) + scrollShift * 0.35);
 
-    float wBlue  = blob(warped, cBlue,  0.56);
-    float wCoral = blob(warped, cCoral, 0.50);
-    float wGold  = blob(warped, cGold,  0.48);
-    float wSage  = blob(warped, cSage,  0.54);
-    float wMouse = blob(p, m, 0.26 + u_velocity * 0.10);
+    float wCrimson = blob(warped, cCrimson, 0.56);
+    float wRed     = blob(warped, cRed,     0.50);
+    float wCoral   = blob(warped, cCoral,   0.48);
+    float wPink    = blob(warped, cPink,    0.54);
+    float wMouse   = blob(p, m, 0.26 + u_velocity * 0.10);
 
-    vec3 base  = vec3(0.945, 0.960, 0.988); // #f1f5fc soft glass canvas
-    vec3 blue  = vec3(0.153, 0.529, 0.933); // #2787ee
-    vec3 coral = vec3(0.835, 0.416, 0.322); // #d56a52
-    vec3 gold  = vec3(0.914, 0.741, 0.404); // #e9bd67
-    vec3 sage  = vec3(0.769, 0.827, 0.737); // #c4d3bc
+    vec3 base    = vec3(1.000, 0.941, 0.945); // #FFF0F2 soft rose canvas
+    vec3 crimson = vec3(0.608, 0.106, 0.188); // #9B1B30 deep crimson
+    vec3 red     = vec3(0.750, 0.153, 0.227); // #C0273A crimson-red
+    vec3 coral   = vec3(1.000, 0.435, 0.380); // #FF6F61 coral
+    vec3 pink    = vec3(0.996, 0.702, 0.733); // #FEB3BB soft rose
 
     vec3 color = base;
-    color = mix(color, blue,  clamp(wBlue  * 0.24, 0.0, 0.32));
-    color = mix(color, coral, clamp(wCoral * 0.22, 0.0, 0.30));
-    color = mix(color, gold,  clamp(wGold  * 0.22, 0.0, 0.28));
-    color = mix(color, sage,  clamp(wSage  * 0.26, 0.0, 0.34));
+    color = mix(color, crimson, clamp(wCrimson * 0.28, 0.0, 0.38));
+    color = mix(color, red,     clamp(wRed     * 0.26, 0.0, 0.34));
+    color = mix(color, coral,   clamp(wCoral   * 0.24, 0.0, 0.32));
+    color = mix(color, pink,    clamp(wPink    * 0.30, 0.0, 0.40));
 
-    // Cursor luminous aura (blends sky blue & coral)
-    vec3 cursorTint = mix(blue, coral, 0.45 + 0.35 * sin(t * 2.0));
-    color = mix(color, cursorTint, clamp(wMouse * (0.20 + u_velocity * 0.14), 0.0, 0.34));
-    color += vec3(0.98, 0.90, 0.82) * rippleRing * 0.35;
+    // Cursor luminous aura — pulses between crimson and coral (Bloody Mary)
+    vec3 cursorTint = mix(crimson, coral, 0.45 + 0.35 * sin(t * 2.0));
+    color = mix(color, cursorTint, clamp(wMouse * (0.28 + u_velocity * 0.18), 0.0, 0.42));
+    color += vec3(1.00, 0.70, 0.73) * rippleRing * 0.45;
 
     gl_FragColor = vec4(color, 1.0);
   }
